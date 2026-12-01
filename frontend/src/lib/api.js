@@ -1,4 +1,5 @@
-export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+export const API_BASE = configuredApiUrl || 'http://localhost:3001';
 
 export async function requestJson(path, options = {}, timeoutMs = 8000) {
   if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
@@ -16,7 +17,11 @@ export async function requestJson(path, options = {}, timeoutMs = 8000) {
     try {
       data = raw ? JSON.parse(raw) : {};
     } catch (_error) {
-      data = { msg: raw || 'Unexpected server response.' };
+      data = {
+        msg: raw.trim().startsWith('<')
+          ? 'The marketplace service returned an invalid response. Please try again shortly.'
+          : raw || 'Unexpected server response.'
+      };
     }
 
     return { response, data };

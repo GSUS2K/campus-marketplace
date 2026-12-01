@@ -5,7 +5,7 @@ import { toast } from 'react-hot-toast';
 import { useSocket } from '../context/SocketContext';
 import { DEMO_CHAT } from '../data/demoContent';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:3001').replace(/\/+$/, '');
 
 const ChatRoom = () => {
   const [searchParams] = useSearchParams();

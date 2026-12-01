@@ -21,12 +21,12 @@
     color-scheme: dark;
   }
 
-  html[data-theme='matcha'] {
-    --bg-color: 246, 244, 232;
-    --text-color: 47, 72, 88;
-    --accent-color: 196, 214, 176;
-    --glass-tint: 255, 255, 255;
-    --glass-shadow: 0 24px 80px rgba(73, 92, 76, 0.14);
+  html[data-theme='sunset'] {
+    --bg-color: 252, 242, 235;
+    --text-color: 54, 35, 31;
+    --accent-color: 186, 74, 54;
+    --glass-tint: 255, 250, 246;
+    --glass-shadow: 0 24px 80px rgba(102, 47, 36, 0.16);
   }
 
   html, body {
@@ -55,6 +55,33 @@
   ::selection {
     background: rgba(var(--accent-color), 0.2);
   }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: rgb(var(--text-color));
+    -webkit-box-shadow: 0 0 0 1000px rgb(var(--bg-color)) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+}
+
+.auth-field {
+  width: 100%;
+  border: 1px solid rgb(var(--text-color) / 0.16);
+  border-radius: 0.9rem;
+  background: rgb(var(--bg-color) / 0.48);
+  padding: 0.95rem 1rem;
+  color: rgb(var(--text-color));
+  font-size: 0.875rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.auth-field:focus {
+  border-color: rgb(var(--accent-color) / 0.8);
+  box-shadow: 0 0 0 4px rgb(var(--accent-color) / 0.13);
+  background: rgb(var(--bg-color) / 0.75);
 }
 
 .page-shell {

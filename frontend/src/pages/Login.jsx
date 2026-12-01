@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 import { requestJson } from '../lib/api';
 
 const HOSTELS = ['BH1', 'BH2', 'BH3', 'BH4', 'BH5', 'BH6', 'BH7', 'BH8', 'BH9', 'BH10', 'Boys Studio', 'Day Scholar', 'GH1', 'GH2', 'GH3', 'GH4', 'GH5', 'GH6', 'Staff Residence'];
@@ -17,6 +18,7 @@ const Login = () => {
   const [successMsg, setSuccessMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -182,15 +184,10 @@ const Login = () => {
                 placeholder="------"
               />
               {mode === 'reset' && (
-                <input
-                  name="newPassword"
-                  type="password"
-                  required
-                  onChange={handleChange}
-                  value={formData.newPassword}
-                  className="w-full bg-transparent border-b-[3px] border-theme py-4 font-bold text-[13px] uppercase text-theme focus:outline-none transition-colors placeholder-theme/30"
-                  placeholder="New Security Key"
-                />
+                <div className="relative">
+                  <input name="newPassword" type={showPassword ? 'text' : 'password'} required onChange={handleChange} value={formData.newPassword} className="auth-field pr-12" placeholder="New password" />
+                  <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-theme/50 transition hover:bg-theme/8 hover:text-theme">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button>
+                </div>
               )}
             </div>
           ) : (
@@ -203,7 +200,7 @@ const Login = () => {
                     required
                     onChange={handleChange}
                     value={formData.name}
-                    className="w-full bg-transparent border-b-[3px] border-theme py-4 font-bold text-[13px] uppercase text-theme focus:outline-none transition-colors placeholder-theme/30"
+                    className="auth-field"
                   placeholder="Full Name"
                   />
 
@@ -213,7 +210,7 @@ const Login = () => {
                     pattern="\\+[1-9][0-9]{7,14}"
                     onChange={handleChange}
                     value={formData.phone}
-                    className="w-full bg-transparent border-b-[3px] border-theme py-4 font-bold text-[13px] uppercase text-theme focus:outline-none transition-colors placeholder-theme/30"
+                    className="auth-field"
                     placeholder="Mobile (+91...) · optional"
                   />
 
@@ -246,7 +243,7 @@ const Login = () => {
                 required
                 onChange={handleChange}
                 value={formData.email}
-                className="w-full bg-transparent border-b-[3px] border-theme py-4 font-bold text-[13px] uppercase text-theme focus:outline-none transition-colors placeholder-theme/30"
+                className="auth-field"
                 placeholder="Email (@lpu.in)"
               />
 
@@ -254,18 +251,19 @@ const Login = () => {
                 <div className="relative">
                   <input
                     name="password"
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     onChange={handleChange}
                     value={formData.password}
-                    className="w-full bg-transparent border-b-[3px] border-theme py-4 font-bold text-[13px] uppercase text-theme focus:outline-none transition-colors placeholder-theme/30"
-                    placeholder="Security Key"
+                    className="auth-field pr-36"
+                    placeholder="Password"
                   />
+                  <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute right-20 top-1/2 -translate-y-1/2 rounded-lg p-2 text-theme/50 transition hover:bg-theme/8 hover:text-theme">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button>
                   {mode === 'login' && (
                     <button
                       type="button"
                       onClick={() => { setMode('forgot'); setErrorMsg(''); setSuccessMsg(''); }}
-                      className="absolute right-0 top-4 font-bold text-[11px] uppercase opacity-50 hover:opacity-100 transition-opacity"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 font-bold text-[10px] uppercase text-theme/50 transition hover:text-theme"
                     >
                       Forgot?
                     </button>
