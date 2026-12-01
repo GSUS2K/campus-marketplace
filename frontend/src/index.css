@@ -22,11 +22,12 @@
   }
 
   html[data-theme='sunset'] {
-    --bg-color: 252, 242, 235;
-    --text-color: 54, 35, 31;
-    --accent-color: 186, 74, 54;
-    --glass-tint: 255, 250, 246;
-    --glass-shadow: 0 24px 80px rgba(102, 47, 36, 0.16);
+    --bg-color: 13, 47, 67;
+    --text-color: 225, 247, 245;
+    --accent-color: 109, 224, 211;
+    --glass-tint: 112, 191, 196;
+    --glass-shadow: 0 24px 80px rgba(3, 25, 36, 0.28);
+    color-scheme: dark;
   }
 
   html, body {
@@ -178,6 +179,22 @@
 
 .marquee-track {
   will-change: transform;
+}
+
+@keyframes campus-marquee { to { transform: translateX(-50%); } }
+.campus-marquee-motion { animation: campus-marquee 100s linear infinite; }
+.marquee-window:hover .marquee-track, .marquee-window:focus-within .marquee-track { animation-play-state: paused; }
+.featured-listing > div:first-child { z-index: 2; }
+.auth-shell { min-height: auto; max-width: 72rem; padding-top: 0; padding-bottom: 1rem; }
+.auth-shell .glass-panel { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.auth-shell .mb-10 { margin-bottom: 1.25rem; }
+.auth-shell form { gap: 1rem; }
+.auth-shell .auth-story { min-height: 32rem; }
+.auth-shell .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+@media (max-width: 640px) {
+  .page-shell { width: min(calc(100% - 2rem), 80rem); padding-top: 2rem; }
+  .catalogue-anchor + .glass-panel { position: relative; top: auto; }
+  .auth-shell { padding-inline: 1rem; }
 }
 
 .catalog-card {

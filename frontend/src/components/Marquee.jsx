@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Marquee = ({ text, className = '', reverse = false, speed = 'normal' }) => {
-  const speedClass = speed === 'fast' ? 'animate-marquee-fast' : 'animate-marquee';
+  const speedClass = speed === 'fast' ? 'animate-marquee-fast' : 'campus-marquee-motion';
   const direction = reverse ? 'reverse' : 'normal';
   const content = text || 'CAMPUS PICKS  /  VERIFIED PEOPLE  /  CLEAR HANDOVERS';
 
